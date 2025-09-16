@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서로나눔학교 이음(E-UM) 교육과정</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Teal & Slate Harmony -->
+    <!-- Application Structure Plan: The SPA is redesigned into a multi-page, slide-based presentation format controlled by navigation buttons. This structure provides a guided, linear narrative, similar to a slideshow, which is ideal for formal briefings. It breaks down complex information into digestible chunks across six distinct pages: Title, Intro/Dashboard, 4E Details, Learning Communities, Student Council, and an animated Finale. This enhances clarity and user focus compared to a single-page scroll. -->
+    <!-- Visualization & Content Choices: Report Info: Curriculum structure, goals, activities, and communities. -> Goal: Inform, guide, and create an emotional impact. -> Viz/Presentation Method: Sequential pages (HTML/JS), interactive doughnut chart (Chart.js), structured text sections, and a final CSS animation. -> Interaction: Users navigate through slides using 'next'/'previous' buttons. The chart remains interactive on its slide. -> Justification: The slide format is highly effective for presentation. The final animation provides a memorable and powerful conclusion, visually summarizing the curriculum's core "connection" theme. -> Library/Method: Chart.js (Canvas). -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #e2e8f0; /* slate-200 */
+            color: #1e293b; /* slate-800 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        #presentation-wrapper {
+            width: 100%;
+            max-width: 1280px; /* Max width for large screens */
+            background: #f8fafc; /* slate-50 */
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            display: flex;
+            flex-direction: column;
+        }
+        #aspect-ratio-box {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+        }
+        #page-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 3%; /* Padding inside the 16:9 box */
+        }
+        .page { display: none; animation: fadeIn 0.8s; flex-grow: 1; }
+        .page.active { display: flex; flex-direction: column; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo-watermark {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: clamp(10rem, 20vw, 20rem); font-weight: 900; color: #f0fdfa; z-index: 0; user-select: none;
+        }
+        .logo-small { font-weight: 900; color: #0d9488; }
+        .page-header { width: 100%; padding-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        #finale-canvas { background-color: #0f172a; border-radius: 1rem; width: 100%; height: 100%; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            margin: auto;
+            height: 90%;
+        }
+    </style>
+</head>
+<body>
+    <div id="presentation-wrapper">
+        <div id="aspect-ratio-box">
+            <div id="page-container">
+                <!-- Page 1: Title -->
+                <div id="page-1" class="page active justify-center items-center text-center relative">
+                    <div class="logo-watermark">E:UM</div>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-black text-teal-700 mb-4 z-10">이음(E-UM) 교육과정</h1>
+                    <p class="text-2xl md:text-3xl lg:text-4xl text-slate-600 z-10">"생각과 행동을 잇고, 마음과 미래를 잇다"</p>
+                </div>
+
+                <!-- Page 2: Intro -->
+                <div id="page-2" class="page">
+                    <header class="page-header"><h2 class="text-lg font-bold text-slate-500">이음 교육과정 소개</h2><div class="logo-small text-2xl">E:UM</div></header>
+                    <main class="flex-grow flex flex-col justify-center items-center text-center">
+                        <div class="inline-block p-4 border-2 border-teal-600 rounded-lg mb-8"><h2 class="text-3xl lg:text-4xl font-bold text-teal-700">"왜 '이음'인가?"</h2></div>
+                        <div class="text-slate-700 text-lg lg:text-xl leading-relaxed space-y-2">
+                            <p>'이음'은 단절된 것을 연결한다는 의미로,</p>
+                            <p>서로나눔학교가 추구하는 핵심 가치인 "공동체"와 "성장"을 함축합니다.</p>
+                            <p>이 교육과정은 학생, 교사, 학부모, 그리고 마을을 잇고</p>
+                            <p>오늘의 우리와 미래를 잇는 연결의 교육을 지향합니다.</p>
+                        </div>
+                    </main>
+                </div>
+                
+                <!-- Page 3: Dashboard -->
+                <div id="page-3" class="page">
+                    <header class="page-header"><h2 class="text-lg font-bold text-slate-500">핵심 프로젝트</h2><div class="logo-small text-2xl">E:UM</div></header>
+                    <main class="flex-grow flex flex-col">
+                        <section class="text-center mb-6"><h3 class="text-2xl lg:text-3xl font-bold inline-block border-b-4 border-teal-500 pb-2 mb-2">사이(4E) 이음 프로젝트</h3><p class="text-slate-600 text-sm lg:text-base">'이음' 교육과정을 실현하기 위한 4가지 중점과제입니다.</p></section>
+                        <section id="details" class="bg-white p-4 rounded-2xl shadow-lg flex-grow flex flex-col">
+                            <div class="grid grid-cols-4 gap-4 mb-4">
+                                <div id="project-e1" class="project-card cursor-pointer p-3 bg-white rounded-xl shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 border-4 border-transparent text-center"><div class="text-3xl lg:text-4xl mb-2">🧠</div><h3 class="text-base lg:text-lg font-bold text-teal-800">생각 이음</h3></div>
+                                <div id="project-e2" class="project-card cursor-pointer p-3 bg-white rounded-xl shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 border-4 border-transparent text-center"><div class="text-3xl lg:text-4xl mb-2">🚀</div><h3 class="text-base lg:text-lg font-bold text-teal-800">행동 이음</h3></div>
+                                <div id="project-e3" class="project-card cursor-pointer p-3 bg-white rounded-xl shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 border-4 border-transparent text-center"><div class="text-3xl lg:text-4xl mb-2">❤️</div><h3 class="text-base lg:text-lg font-bold text-teal-800">마음 이음</h3></div>
+                                <div id="project-e4" class="project-card cursor-pointer p-3 bg-white rounded-xl shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 border-4 border-transparent text-center"><div class="text-3xl lg:text-4xl mb-2">🌱</div><h3 class="text-base lg:text-lg font-bold text-teal-800">미래 이음</h3></div>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6 items-center pt-4 border-t flex-grow">
+                                <div id="detail-text"><h2 id="detail-title" class="text-2xl lg:text-3xl font-bold text-teal-700 mb-1"></h2><p id="detail-subtitle" class="text-sm text-slate-500 mb-3"></p><div class="w-16 h-1 bg-teal-500 rounded-full mb-4"></div><p id="detail-description" class="text-base lg:text-lg text-slate-700 mb-4"></p><div class="mt-4 p-3 bg-teal-50 rounded-lg"><h4 class="font-bold text-teal-900 text-sm">연계 혁신학교 목표</h4><p id="detail-goal" class="text-teal-800"></p></div></div>
+                                <div id="detail-chart" class="chart-container"><canvas id="projectChart"></canvas></div>
+                            </div>
+                        </section>
+                    </main>
+                </div>
+
+                <!-- Page 4: 4E Project Details -->
+                <div id="page-4" class="page">
+                     <header class="page-header"><h2 class="text-lg font-bold text-slate-500">4E 프로젝트</h2><div class="logo-small text-2xl">E:UM</div></header>
+                     <main class="flex-grow flex flex-col justify-center">
+                        <h1 class="text-3xl lg:text-4xl font-bold text-teal-700 text-center mb-10">세부 활동 계획</h1>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+                            <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300"><div class="text-4xl mb-4">🧠</div><h3 class="text-2xl font-bold text-teal-800 mb-4">생각 이음</h3><ul class="space-y-2 text-slate-700"><li>✓ 디지털 기반 업무 혁신</li><li>✓ 에듀테크 활용 수업 혁신</li></ul></div>
+                            <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300"><div class="text-4xl mb-4">🚀</div><h3 class="text-2xl font-bold text-teal-800 mb-4">행동 이음</h3><ul class="space-y-2 text-slate-700"><li>✓ 민주적 학생 자치 운영</li><li>✓ 토론 문화 활성화</li></ul></div>
+                            <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300"><div class="text-4xl mb-4">❤️</div><h3 class="text-2xl font-bold text-teal-800 mb-4">마음 이음</h3><ul class="space-y-2 text-slate-700"><li>✓ 교육 공동체 소통 네트워크</li><li>✓ 학교 다모임 활성화</li></ul></div>
+                            <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-2 transition-transform duration-300"><div class="text-4xl mb-4">🌱</div><h3 class="text-2xl font-bold text-teal-800 mb-4">미래 이음</h3><ul class="space-y-2 text-slate-700"><li>✓ 지속가능발전교육(ESD)</li><li>✓ 기후위기 대응 및 녹색 공간 조성</li></ul></div>
+                        </div>
+                     </main>
+                </div>
+
+                <!-- Page 5: Professional Learning Community -->
+                <div id="page-5" class="page">
+                    <header class="page-header"><h2 class="text-lg font-bold text-slate-500">교사 전문적 학습 공동체</h2><div class="logo-small text-2xl">E:UM</div></header>
+                    <main class="flex-grow flex flex-col justify-center">
+                        <div class="text-center mb-12"><h1 class="text-3xl lg:text-4xl font-bold text-teal-700 mb-4">사이 이음 공동체</h1><p class="text-lg text-slate-600 max-w-3xl mx-auto">'이음 교육과정 4E 프로젝트'의 효과적인 운영과 지원을 위한 교사 전문적 학습 공동체를 운영합니다.</p></div>
+                        <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                            <div class="bg-white p-8 rounded-xl shadow-lg text-center border-t-4 border-teal-500"><div class="text-4xl mb-4">💡+❤️</div><h3 class="text-2xl font-bold text-teal-800 mb-3">하이터치 하이테크</h3><p class="text-slate-700">생각과 마음을 이어, 에듀테크를 통한 사회정서교육을 연구하고 지원하는 전문적 학습공동체입니다.</p></div>
+                            <div class="bg-white p-8 rounded-xl shadow-lg text-center border-t-4 border-teal-500"><div class="text-4xl mb-4">🚀+🌍</div><h3 class="text-2xl font-bold text-teal-800 mb-3">토·토·즐 (토론 토의는 즐거워)</h3><p class="text-slate-700">행동과 미래를 이어, 미래 세대를 위한 토론 문화 활성화를 연구하고 지원하는 전문적 학습공동체입니다.</p></div>
+                        </div>
+                    </main>
+                </div>
+
+                <!-- Page 6: Student Council -->
+                <div id="page-6" class="page">
+                    <header class="page-header"><h2 class="text-lg font-bold text-slate-500">학생 자치회</h2><div class="logo-small text-2xl">E:UM</div></header>
+                    <main class="flex-grow flex flex-col justify-center">
+                        <div class="text-center mb-12"><h1 class="text-3xl lg:text-4xl font-bold text-teal-700 mb-4">사이 이음 학생 자치회</h1><p class="text-lg text-slate-600 max-w-3xl mx-auto">기존 '4인 비전' 학생 자치회의 체제를 계승하고 '사이 이음'의 가치를 더한 민주적 학생 공동체입니다.</p></div>
+                        <div class="max-w-4xl mx-auto w-full bg-white p-8 rounded-xl shadow-lg">
+                            <div class="flex justify-between items-center">
+                                <div class="w-1/3 text-center space-y-4">
+                                    <h4 class="text-xl font-bold text-slate-500">기존 4인 비전</h4>
+                                    <p class="font-bold text-lg p-2 bg-slate-100 rounded">지식인 기획부</p>
+                                    <p class="font-bold text-lg p-2 bg-slate-100 rounded">나눔인 기획부</p>
+                                    <p class="font-bold text-lg p-2 bg-slate-100 rounded">소통인 기획부</p>
+                                    <p class="font-bold text-lg p-2 bg-slate-100 rounded">미래인 기획부</p>
+                                </div>
+                                <div class="w-1/3 text-center text-teal-600 font-bold text-4xl">→<br>이음</div>
+                                <div class="w-1/3 text-center space-y-4">
+                                    <h4 class="text-xl font-bold text-teal-700">사이 이음 프로젝트</h4>
+                                    <p class="font-bold text-lg p-2 bg-teal-50 rounded text-teal-800">🧠 생각 이음</p>
+                                    <p class="font-bold text-lg p-2 bg-teal-50 rounded text-teal-800">🚀 행동 이음</p>
+                                    <p class="font-bold text-lg p-2 bg-teal-50 rounded text-teal-800">❤️ 마음 이음</p>
+                                    <p class="font-bold text-lg p-2 bg-teal-50 rounded text-teal-800">🌱 미래 이음</p>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+
+                <!-- Page 7: Finale -->
+                <div id="page-7" class="page justify-center items-center p-0">
+                    <canvas id="finale-canvas"></canvas>
+                </div>
+
+                <!-- Page 8: Survey -->
+                <div id="page-8" class="page">
+                    <header class="page-header"><h2 class="text-lg font-bold text-slate-500">교직원 설문조사</h2><div class="logo-small text-2xl">E:UM</div></header>
+                    <main class="flex-grow flex flex-col justify-center items-center text-center">
+                        <h1 class="text-3xl lg:text-4xl font-bold text-teal-700 mb-6">서로나눔학교 재지정 여부 교직원 설문조사</h1>
+                        <p class="text-slate-600 mb-8">소중한 의견을 들려주세요. 아래 QR 코드를 스캔하여 설문에 참여해주시기 바랍니다.</p>
+                        <div id="qrcode" class="p-4 bg-white rounded-lg shadow-lg inline-block"></div>
+                    </main>
+                </div>
+
+            </div>
+        </div>
+        <!-- Navigation -->
+        <footer class="w-full max-w-1280px flex-shrink-0 pt-4 flex justify-between items-center">
+            <button id="prev-btn" class="px-6 py-2 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-100 transition disabled:opacity-50 disabled:cursor-not-allowed">이전</button>
+            <div id="page-indicator" class="text-slate-500"></div>
+            <button id="next-btn" class="px-6 py-2 bg-teal-600 text-white rounded-lg shadow-sm hover:bg-teal-700 transition disabled:opacity-50 disabled:cursor-not-allowed">다음</button>
+        </footer>
+    </div>
+
+    <script>
+        const projectData = {
+            e1: { title: '생각 이음', subtitle: 'Electronic-Learning Square', description: '에듀테크를 적극적으로 활용하여 학생들의 창의적 사고를 촉진하고, 교실 수업을 혁신하여 미래 사회에 필요한 디지털 역량을 함양합니다.', goal: '협력의 전문적학습공동체', chartData: [80, 20, 20, 20] },
+            e2: { title: '행동 이음', subtitle: 'Empowerment-Forum', description: "주체적인 학생 자치 활동을 통해 생각한 바를 직접 실천하며, 공동체의 변화를 이끌어가는 민주 시민 역량을 기릅니다.", goal: '민주적 학교운영', chartData: [20, 80, 20, 20] },
+            e3: { title: '마음 이음', subtitle: 'Empathy-Network', description: '교육 공동체(학생, 교사, 학부모) 간의 소통 네트워크를 통해 서로 공감하고 존중하는 문화를 만들어가며, 건강한 사회 구성원으로 성장하도록 돕습니다.', goal: '존중의 생활공동체', chartData: [20, 20, 80, 20] },
+            e4: { title: '미래 이음', subtitle: 'Eco-Hub', description: '기후 위기에 대응하고 미래 세대를 위한 지속가능교육의 거점(Hub) 역할을 하며, 생태적 감수성을 갖춘 책임감 있는 세계 시민을 양성합니다.', goal: '성장의 교육과정', chartData: [20, 20, 20, 80] }
+        };
+
+        const pages = document.querySelectorAll('.page');
+        const totalPages = pages.length;
+        let currentPage = 1;
+        let finaleAnimationId = null;
+
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const pageIndicator = document.getElementById('page-indicator');
+
+        function showPage(pageNumber) {
+            if (finaleAnimationId) { cancelAnimationFrame(finaleAnimationId); finaleAnimationId = null; }
+            pages.forEach(page => page.classList.remove('active'));
+            const targetPage = document.getElementById(`page-${pageNumber}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                if (pageNumber === totalPages - 1) { // Finale page
+                    startFinaleAnimation(); 
+                }
+                if (pageNumber === totalPages) { // Survey page
+                    generateQRCode();
+                }
+            }
+            updateNavButtons();
+        }
+
+        function updateNavButtons() {
+            pageIndicator.textContent = `${currentPage} / ${totalPages}`;
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+        }
+
+        prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; showPage(currentPage); } });
+        nextBtn.addEventListener('click', () => { if (currentPage < totalPages) { currentPage++; showPage(currentPage); } });
+        
+        const projectCards = document.querySelectorAll('.project-card');
+        const detailTitle = document.getElementById('detail-title');
+        const detailSubtitle = document.getElementById('detail-subtitle');
+        const detailDescription = document.getElementById('detail-description');
+        const detailGoal = document.getElementById('detail-goal');
+        const chartCanvas = document.getElementById('projectChart');
+        let projectChart = null;
+
+        function createOrUpdateChart(data) {
+            const pastelColors = { bg: ['rgba(254, 202, 202, 0.7)', 'rgba(191, 219, 254, 0.7)', 'rgba(187, 247, 208, 0.7)', 'rgba(253, 230, 138, 0.7)'], border: ['#fca5a5', '#93c5fd', '#86efac', '#fcd34d'] };
+            if (projectChart) projectChart.destroy();
+            projectChart = new Chart(chartCanvas, {
+                type: 'doughnut', data: { labels: ['전문적학습공동체', '민주적 학교운영', '존중의 생활공동체', '성장의 교육과정'], datasets: [{ data: data, backgroundColor: pastelColors.bg, borderColor: pastelColors.border, borderWidth: 2, hoverOffset: 8 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 12, family: "'Noto Sans KR', sans-serif" } } } }, animation: { animateScale: true, animateRotate: true } }
+            });
+        }
+
+        function updateDetails(projectId) {
+            const data = projectData[projectId];
+            detailTitle.textContent = data.title;
+            detailSubtitle.textContent = data.subtitle;
+            detailDescription.textContent = data.description;
+            detailGoal.textContent = data.goal;
+            createOrUpdateChart(data.chartData);
+        }
+
+        projectCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const projectId = card.id.split('-')[1];
+                projectCards.forEach(c => c.classList.remove('border-teal-500', 'bg-teal-50'));
+                card.classList.add('border-teal-500', 'bg-teal-50');
+                updateDetails(projectId);
+            });
+        });
+        
+        const finaleCanvas = document.getElementById('finale-canvas');
+        const ctx = finaleCanvas.getContext('2d');
+        let nodes = [], lines = [], animationStartTime;
+
+        function setupFinale() {
+            const scale = window.devicePixelRatio || 1;
+            const parent = finaleCanvas.parentElement;
+            finaleCanvas.width = parent.clientWidth * scale;
+            finaleCanvas.height = parent.clientHeight * scale;
+            ctx.scale(scale, scale);
+
+            const w = finaleCanvas.clientWidth;
+            const h = finaleCanvas.clientHeight;
+            const center = { x: w / 2, y: h / 2 };
+            const radius = Math.min(w, h) * 0.35;
+            const fontSize = Math.max(16, Math.min(w, h) / 35);
+
+            nodes = [
+                { text: '🧠 생각 이음', angle: -Math.PI / 2, color: '#fca5a5' }, { text: '🚀 행동 이음', angle: 0, color: '#93c5fd' }, { text: '❤️ 마음 이음', angle: Math.PI / 2, color: '#86efac' }, { text: '🌱 미래 이음', angle: Math.PI, color: '#fcd34d' },
+                { text: '학생', angle: -Math.PI / 4, color: '#cbd5e1' }, { text: '교직원', angle: Math.PI / 4, color: '#94a3b8' }, { text: '학부모', angle: (3 * Math.PI) / 4, color: '#64748b' }
+            ].map(n => ({ ...n, x: center.x + radius * Math.cos(n.angle), y: center.y + radius * Math.sin(n.angle), alpha: 0, fontSize: fontSize }));
+            lines = nodes.map(node => ({ startX: center.x, startY: center.y, endX: node.x, endY: node.y, progress: 0, color: node.color }));
+        }
+
+        function drawFinale(timestamp) {
+            if (!animationStartTime) animationStartTime = timestamp;
+            const elapsed = timestamp - animationStartTime;
+            const w = finaleCanvas.clientWidth;
+            const h = finaleCanvas.clientHeight;
+            ctx.clearRect(0, 0, finaleCanvas.width, finaleCanvas.height);
+
+            const lineDuration = 400, nodeFadeInDuration = 400, totalSequenceDuration = lineDuration * nodes.length;
+
+            lines.forEach((line, i) => {
+                const lineStartTime = i * (lineDuration / 2);
+                if (elapsed > lineStartTime) {
+                    const lineProgress = Math.min(1, (elapsed - lineStartTime) / lineDuration);
+                    ctx.beginPath(); ctx.moveTo(line.startX, line.startY);
+                    ctx.lineTo(line.startX + (line.endX - line.startX) * lineProgress, line.startY + (line.endY - line.startY) * lineProgress);
+                    ctx.strokeStyle = line.color; ctx.lineWidth = 2; ctx.stroke();
+                    if (lineProgress === 1) {
+                        const node = nodes[i];
+                        const nodeStartTime = lineStartTime + lineDuration;
+                        node.alpha = Math.min(1, (elapsed - nodeStartTime) / nodeFadeInDuration);
+                    }
+                }
+            });
+            
+            nodes.forEach(node => {
+                if (node.alpha > 0) {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${node.alpha})`;
+                    ctx.font = `bold ${node.fontSize}px "Noto Sans KR"`;
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(node.text, node.x, node.y);
+                }
+            });
+
+            if (elapsed > totalSequenceDuration + 500) {
+                const textProgress = Math.min(1, (elapsed - (totalSequenceDuration + 500)) / 1000);
+                const finalFontSize = Math.max(30, Math.min(w, h) / 12);
+                ctx.fillStyle = `rgba(13, 148, 136, ${textProgress})`;
+                ctx.font = `900 ${finalFontSize}px "Noto Sans KR"`;
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('함께 이어, 미래를 열다', w / 2, h / 2);
+            }
+            finaleAnimationId = requestAnimationFrame(drawFinale);
+        }
+
+        function startFinaleAnimation() {
+            animationStartTime = null;
+            setupFinale();
+            finaleAnimationId = requestAnimationFrame(drawFinale);
+        }
+
+        function generateQRCode() {
+            const qrCodeContainer = document.getElementById('qrcode');
+            if (qrCodeContainer.children.length === 0) { // Generate only if it's not already there
+                new QRCode(qrCodeContainer, {
+                    text: "https://script.google.com/macros/s/AKfycbzv0cPdsHsOi4CVjty7pHDTGfLeRrGbdh3F05J712-YaIzynJPemYxOIaNYn-tOlxD_gA/exec",
+                    width: 200,
+                    height: 200,
+                    colorDark : "#000000",
+                    colorLight : "#ffffff",
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+            }
+        }
+        
+        const resizeObserver = new ResizeObserver(() => {
+            if (currentPage === totalPages - 1) { // Finale page
+                startFinaleAnimation();
+            }
+        });
+        resizeObserver.observe(finaleCanvas.parentElement);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            showPage(currentPage);
+            projectCards[0].click();
+        });
+    </script>
+</body>
+</html>
